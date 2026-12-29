@@ -20,10 +20,17 @@ def analyze(file_content):
     res = list(
         dict(sorted(words_dict.items(), key=lambda item: item[1], reverse=True)).items()
     )
-    return res[0][0], res[0][1]
+    return res
+
+
+def get_n_most(N, list_of_frequencies):
+    for i in range(N):
+        print(
+            f"Word: {list_of_frequencies[i][0]}, count: {list_of_frequencies[i][1]}\n"
+        )
 
 
 filepath = "alice.txt"
 content = read_file(file_path=filepath)
 x = analyze(content)
-print(x)
+get_n_most(5, x)
